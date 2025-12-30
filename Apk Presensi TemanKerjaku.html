@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemanKerjaKu | Smart Presensi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s; }
+        .video-flip { transform: scaleX(-1); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased min-h-screen">
+
+    <div id="notif-success" class="fixed top-5 left-0 right-0 z-[100] px-4 hidden">
+        <div class="max-w-md mx-auto bg-white dark:bg-slate-800 border-l-4 border-emerald-500 shadow-2xl rounded-2xl p-6 animate-fade">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-full flex items-center justify-center shrink-0">
+                    <i class="fas fa-check-circle text-2xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-slate-900 dark:text-white leading-tight">Presensi Berhasil!</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Data Anda telah tersimpan aman.</p>
+                </div>
+                <button onclick="closeNotif()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('page-cover')">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-users-viewfinder text-white"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight uppercase italic">Teman<span class="text-indigo-600">KerjaKu</span></span>
+            </div>
+            <button onclick="toggleDarkMode()" class="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-yellow-400 transition-all hover:scale-110">
+                <i id="theme-icon" class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-12 px-4 max-w-6xl mx-auto">
+        
+        <section id="page-cover" class="tab-content active animate-fade">
+            <div class="flex flex-col lg:flex-row items-center gap-12 py-10">
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <span class="px-4 py-1.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">Sistem Kehadiran Karyawan</span>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight mb-6 dark:text-white tracking-tight">
+                        Absensi Kerja <br><span class="text-indigo-600">Tanpa Ribet.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                        Pantau kehadiran rekan kerja dengan mudah melalui <b>TemanKerjaKu</b>. Cepat, akurat, dan transparan.
+                    </p>
+                    <button onclick="switchTab('page-tutorial')" class="px-10 py-5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-[2rem] font-bold text-lg shadow-2xl shadow-indigo-300 dark:shadow-none transition-all flex items-center gap-3 mx-auto lg:mx-0">
+                        Masuk Ke Aplikasi <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="absolute -inset-4 bg-indigo-500/10 rounded-[4rem] blur-3xl"></div>
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=1000" 
+                         class="relative rounded-[3rem] shadow-2xl border-4 border-white dark:border-slate-800 grayscale hover:grayscale-0 transition-all duration-700 w-full aspect-[4/3] object-cover" 
+                         alt="Team Working">
+                </div>
+            </div>
+        </section>
+
+        <section id="page-tutorial" class="tab-content animate-fade">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold dark:text-white mb-2 italic">Cara Penggunaan Presensi</h2>
+                <p class="text-slate-500">Ikuti 3 langkah mudah di bawah ini</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 text-center relative overflow-hidden group">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mx-auto mb-6 shadow-lg">1</div>
+                    <h4 class="text-xl font-bold mb-3 dark:text-white">Ambil Foto</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Posisikan wajah di kamera dan klik tombol ambil foto.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 text-center">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mx-auto mb-6 shadow-lg">2</div>
+                    <h4 class="text-xl font-bold mb-3 dark:text-white">Isi Data</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Lengkapi nama dan divisi kerja Anda.</p>
+                </div>
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] shadow-xl border border-slate-100 dark:border-slate-700 text-center">
+                    <div class="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mx-auto mb-6 shadow-lg">3</div>
+                    <h4 class="text-xl font-bold mb-3 dark:text-white">Kirim</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Klik submit dan tunggu konfirmasi sukses.</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <button onclick="switchTab('page-presensi')" class="px-12 py-5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-bold text-lg shadow-xl transition-all">
+                    SAYA MENGERTI, MULAI ABSEN
+                </button>
+            </div>
+        </section>
+
+        <section id="page-presensi" class="tab-content animate-fade">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-4">
+                        <div class="relative rounded-[3rem] overflow-hidden shadow-2xl bg-black aspect-square border-4 border-white dark:border-slate-800">
+                            <video id="video" autoplay playsinline class="video-flip w-full h-full object-cover"></video>
+                            <canvas id="canvas" class="hidden"></canvas>
+                        </div>
+                        <button id="btn-snap" onclick="takePhoto()" class="w-full py-4 bg-white dark:bg-slate-800 border-2 border-indigo-600 text-indigo-600 font-bold rounded-2xl hover:bg-indigo-50 transition-all">
+                            <i class="fas fa-camera mr-2 text-xl"></i> Ambil Bukti Foto
+                        </button>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-[3rem] shadow-xl border border-slate-100 dark:border-slate-700">
+                        <h2 class="text-2xl font-extrabold mb-8 dark:text-white">Data Kehadiran</h2>
+                        <form id="form-absen" class="space-y-4">
+                            <input type="text" id="id-karyawan" placeholder="ID Karyawan (KRY-001)" class="w-full px-5 py-4 rounded-2xl border dark:bg-slate-900 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white" required>
+                            <input type="text" id="nama" placeholder="Nama Lengkap" class="w-full px-5 py-4 rounded-2xl border dark:bg-slate-900 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white" required>
+                            <select id="dept" class="w-full px-5 py-4 rounded-2xl border dark:bg-slate-900 dark:border-slate-700 outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                                <option>Admin</option>
+                                <option>Pegawai Karyawan</option>
+                                <option>Pegawai Staff</option>
+                            </select>
+                            <button type="submit" class="w-full py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-xl mt-4 transition-all">
+                                SUBMIT KEHADIRAN
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800 dark:text-white uppercase tracking-widest text-sm italic">Riwayat Hari Ini</h3>
+                        <button onclick="clearHistory()" class="text-[10px] font-bold text-red-500 hover:underline">HAPUS SEMUA</button>
+                    </div>
+                    <div id="log-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let capturedImg = null;
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+
+        window.onload = () => {
+            renderHistory();
+            if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+        };
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('theme-icon').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        }
+
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'page-presensi') initCamera();
+        }
+
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) { alert("Aktifkan kamera untuk absen!"); }
+        }
+
+        function takePhoto() {
+            const ctx = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.translate(canvas.width, 0); ctx.scale(-1, 1);
+            ctx.drawImage(video, 0, 0);
+            capturedImg = canvas.toDataURL('image/png');
+            document.getElementById('btn-snap').innerHTML = `<i class="fas fa-check-circle text-emerald-500"></i> Foto Siap`;
+        }
+
+        document.getElementById('form-absen').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(!capturedImg) return alert("Ambil foto terlebih dahulu!");
+
+            const data = {
+                id: document.getElementById('id-karyawan').value,
+                nama: document.getElementById('nama').value,
+                dept: document.getElementById('dept').value,
+                waktu: new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}),
+                tanggal: new Date().toLocaleDateString('id-ID', {day:'numeric', month:'short'}),
+                foto: capturedImg
+            };
+
+            const history = JSON.parse(localStorage.getItem('riwayat_absen') || '[]');
+            history.unshift(data);
+            localStorage.setItem('riwayat_absen', JSON.stringify(history));
+
+            renderHistory();
+            showNotif();
+            this.reset();
+            capturedImg = null;
+            document.getElementById('btn-snap').innerHTML = `<i class="fas fa-camera mr-2"></i> Ambil Bukti Foto`;
+        });
+
+        function renderHistory() {
+            const logList = document.getElementById('log-list');
+            const history = JSON.parse(localStorage.getItem('riwayat_absen') || '[]');
+            if(history.length === 0) {
+                logList.innerHTML = `<p class="col-span-full text-center text-slate-400 py-10">Belum ada data.</p>`;
+                return;
+            }
+            logList.innerHTML = history.map(item => `
+                <div class="bg-white dark:bg-slate-800 p-4 rounded-[2rem] shadow-md border border-slate-100 dark:border-slate-700 animate-fade">
+                    <img src="${item.foto}" class="w-full h-32 rounded-xl object-cover mb-3">
+                    <p class="font-bold dark:text-white">${item.nama}</p>
+                    <p class="text-[10px] text-slate-400 uppercase font-bold">${item.id} • ${item.dept}</p>
+                    <div class="mt-3 text-xs text-indigo-600 font-bold">${item.tanggal}, ${item.waktu}</div>
+                </div>
+            `).join('');
+        }
+
+        function showNotif() {
+            const n = document.getElementById('notif-success');
+            n.classList.remove('hidden');
+            setTimeout(() => n.classList.add('hidden'), 4000);
+        }
+
+        function clearHistory() {
+            if(confirm("Hapus semua riwayat?")) {
+                localStorage.removeItem('riwayat_absen');
+                renderHistory();
+            }
+        }
+
+        function closeNotif() { document.getElementById('notif-success').classList.add('hidden'); }
+    </script>
+</body>
+</html>
